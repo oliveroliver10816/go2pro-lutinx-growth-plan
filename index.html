@@ -1,0 +1,585 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Go2Pro × LutinX — Growth & Marketing Plan</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d1117'/%3E%3Cpath d='M28 70 L50 26 L72 70' fill='none' stroke='%2334d399' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='72' r='7' fill='%23818cf8'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#131a24; --panel2:#0f151d; --border:#243040;
+    --ink:#e6edf3; --dim:#9aa7b4; --faint:#6b7684;
+    --go2:#34d399; --go2dim:#0e3a2c; --lx:#818cf8; --lxdim:#242149;
+    --warn:#f0b429; --warndim:#3a2f0e; --red:#f87171;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--lx);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px 100px}
+
+  header.hero{
+    background:
+      radial-gradient(900px 380px at 12% -10%, rgba(52,211,153,.16), transparent 60%),
+      radial-gradient(900px 420px at 92% -20%, rgba(129,140,248,.20), transparent 60%),
+      linear-gradient(180deg,#0f1620,#0d1117);
+    border-bottom:1px solid var(--border);
+    padding:60px 0 40px;margin-bottom:38px}
+  .hero .wrap{padding-bottom:0}
+  .kicker{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--go2);font-weight:700;margin-bottom:14px}
+  h1{font-size:clamp(30px,5vw,50px);line-height:1.05;margin:0 0 16px;font-weight:800;letter-spacing:-.02em}
+  h1 .amp{background:linear-gradient(90deg,var(--go2),var(--lx));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--dim);font-size:18px;max-width:760px;margin:0 0 22px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .pill{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--dim)}
+  .pill.g{border-color:#1c5b45;background:var(--go2dim);color:#9df3d0}
+  .pill.p{border-color:#3a3785;background:var(--lxdim);color:#c3c8ff}
+
+  .toc{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:22px 24px;margin-bottom:44px}
+  .toc h3{margin:0 0 14px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .toc ol{margin:0;padding:0;list-style:none;columns:2;column-gap:34px}
+  .toc li{margin:0 0 9px;break-inside:avoid}
+  .toc a{color:var(--ink);font-size:15px} .toc a:hover{color:var(--go2)}
+  .toc .n{color:var(--faint);font-variant-numeric:tabular-nums;margin-right:9px}
+
+  section{margin:0 0 52px;scroll-margin-top:20px}
+  h2{font-size:26px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;padding-top:8px}
+  h2 .n{color:var(--go2);font-weight:800;margin-right:12px}
+  .lede{color:var(--dim);margin:0 0 22px;font-size:16.5px}
+  h3.sub-h{font-size:18px;font-weight:700;margin:26px 0 10px;color:var(--ink)}
+  h3.sub-h .tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:6px;margin-left:10px;vertical-align:middle}
+  .tag.go2{background:var(--go2dim);color:#9df3d0} .tag.lx{background:var(--lxdim);color:#c3c8ff}
+  p{margin:0 0 14px}
+  ul,ol.body{margin:0 0 16px;padding-left:22px} li{margin:0 0 8px}
+  strong{color:#fff}
+  .em{color:var(--go2);font-weight:600}
+  .emp{color:var(--lx);font-weight:600}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}.toc ol{columns:1}}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px}
+  .card.go2{border-top:3px solid var(--go2)} .card.lx{border-top:3px solid var(--lx)}
+  .card h4{margin:0 0 4px;font-size:19px}
+  .card .role{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+  .fact{display:flex;gap:10px;font-size:14.5px;padding:7px 0;border-top:1px solid var(--border)}
+  .fact:first-of-type{border-top:none}
+  .fact b{color:var(--dim);min-width:104px;flex:none;font-weight:600}
+  .fact span{color:var(--ink)}
+
+  .callout{border:1px solid var(--border);border-left:4px solid var(--go2);background:var(--panel2);border-radius:10px;padding:16px 20px;margin:20px 0}
+  .callout.p{border-left-color:var(--lx)}
+  .callout.warn{border-left-color:var(--warn);background:var(--warndim)}
+  .callout .h{font-weight:700;margin-bottom:6px;font-size:15px}
+  .callout.warn .h{color:#ffd77a}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:14.5px;overflow:hidden;border-radius:10px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{background:var(--panel2);color:var(--dim);font-weight:600;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+  tr:last-child td{border-bottom:none}
+  td b{color:#fff}
+  .tbl-wrap{border:1px solid var(--border);border-radius:10px;overflow-x:auto}
+  .p1{color:var(--go2);font-weight:700} .p2{color:var(--warn);font-weight:700} .p3{color:var(--dim)}
+
+  .cb{margin:14px 0 22px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--panel2)}
+  .cb-head{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:var(--panel);border-bottom:1px solid var(--border)}
+  .cb-title{font-size:13px;font-weight:600;color:var(--dim);letter-spacing:.03em}
+  .cb-btn{cursor:pointer;border:1px solid var(--border);background:#1b2531;color:var(--ink);font:600 12.5px/1 inherit;padding:7px 14px;border-radius:7px;transition:.15s}
+  .cb-btn:hover{background:var(--go2);color:#04140d;border-color:var(--go2)}
+  .cb-btn.done{background:var(--go2);color:#04140d;border-color:var(--go2)}
+  .cb pre{margin:0;padding:15px 16px;white-space:pre-wrap;word-break:break-word;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#dfe7ef}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{counter-increment:s;position:relative;padding:4px 0 16px 46px;border-left:2px solid var(--border);margin-left:16px}
+  .steps li:last-child{border-left-color:transparent}
+  .steps li::before{content:counter(s);position:absolute;left:-16px;top:0;width:32px;height:32px;border-radius:50%;
+    background:var(--go2);color:#04140d;font-weight:800;font-size:14px;display:grid;place-items:center}
+  .steps li b{display:block;margin-bottom:2px}
+
+  .foot{border-top:1px solid var(--border);margin-top:60px;padding-top:22px;color:var(--faint);font-size:13px}
+  .foot b{color:var(--dim)}
+  .rank{display:inline-block;min-width:20px;font-weight:800;color:var(--go2);margin-right:4px}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Growth &amp; Marketing Plan · v1 · 17 Jul 2026</div>
+    <h1>Go2Pro <span class="amp">×</span> LutinX</h1>
+    <p class="sub">One blockchain-trust engine, two go-to-markets. A direct, execution-ready plan to grow the consumer flagship (Go2Pro) and monetize the B2B infrastructure (LutinX) — and make each one sell the other.</p>
+    <div class="pills">
+      <span class="pill g">Go2Pro · B2C · youth football</span>
+      <span class="pill p">LutinX · B2B · digital trust infra</span>
+      <span class="pill">Shared owner: Lutin Technologies Ltd</span>
+      <span class="pill">Founder-CEO: Alessandro Civati</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <h3>Contents</h3>
+    <ol>
+      <li><a href="#thesis"><span class="n">0</span>The big idea</a></li>
+      <li><a href="#snapshot"><span class="n">1</span>What we're marketing</a></li>
+      <li><a href="#positioning"><span class="n">2</span>Positioning &amp; messaging</a></li>
+      <li><a href="#go2"><span class="n">3</span>Go2Pro plan (B2C)</a></li>
+      <li><a href="#lutinx"><span class="n">4</span>LutinX plan (B2B)</a></li>
+      <li><a href="#flywheel"><span class="n">5</span>The cross-sell flywheel</a></li>
+      <li><a href="#roadmap"><span class="n">6</span>90-day roadmap</a></li>
+      <li><a href="#budget"><span class="n">7</span>Budget (3 tiers)</a></li>
+      <li><a href="#kpis"><span class="n">8</span>KPIs &amp; targets</a></li>
+      <li><a href="#next7"><span class="n">9</span>Do this in 7 days</a></li>
+    </ol>
+  </nav>
+
+  <!-- 0 -->
+  <section id="thesis">
+    <h2><span class="n">0</span>The big idea</h2>
+    <p class="lede">Don't market two random companies. Market <strong>one story</strong> told two ways.</p>
+    <p>LutinX is a horizontal <span class="emp">digital-trust engine</span> — blockchain + AI that verifies identity, certifies data, protects IP and proves media is real. Go2Pro is the first <span class="em">consumer product</span> built on that engine: a safe, verified football-scouting platform for kids aged 8–18. That's not a coincidence to hide — it's the whole strategy.</p>
+    <div class="callout">
+      <div class="h">The thesis in one line</div>
+      Go2Pro brings the <strong>audience, the emotion and the PR</strong>. LutinX brings the <strong>revenue and the moat</strong>. Go2Pro is living proof that the LutinX engine works in the real world — so every dollar spent on Go2Pro's story doubles as a B2B sales asset for LutinX. Grow the flagship in public; sell the engine in private.
+    </div>
+    <div class="grid2">
+      <div class="card go2">
+        <h4>Go2Pro is the megaphone</h4>
+        <div class="role">Reach · Emotion · Proof-of-concept</div>
+        <p style="margin:0">Parents, kids, coaches and scouts are a loud, sharable, viral audience. Youth-sport highlights are one of the most engaged content formats on the internet. This is where we win attention cheaply — and generate the "real-world case study" LutinX has been missing.</p>
+      </div>
+      <div class="card lx">
+        <h4>LutinX is the cash register</h4>
+        <div class="role">Contracts · Recurring · Defensible</div>
+        <p style="margin:0">Institutions, schools, creators and enterprises pay real money for verifiable credentials, IP proof and anti-deepfake authenticity. High ACV, recurring, sticky. This is where the business actually monetizes — and it's currently under-marketed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section id="snapshot">
+    <h2><span class="n">1</span>What we're marketing</h2>
+    <p class="lede">Team alignment first. This is the ground truth we're building on (researched from both sites, the app stores, and public profiles).</p>
+    <div class="grid2">
+      <div class="card go2">
+        <h4>Go2Pro <span style="font-size:13px;color:var(--faint);font-weight:500">· go2pro.io</span></h4>
+        <div class="role">Consumer · Youth football scouting</div>
+        <div class="fact"><b>What</b><span>Verified video profiles for young footballers, discovered by verified scouts worldwide.</span></div>
+        <div class="fact"><b>Who</b><span>Players aged 8–18, their parents, and vetted scouts/clubs.</span></div>
+        <div class="fact"><b>Wedge</b><span>Safety. Parental oversight + KYC + AI check that video is real &amp; matches the child.</span></div>
+        <div class="fact"><b>Model</b><span>Free for scouts. Parents pay an annual per-child licence.</span></div>
+        <div class="fact"><b>Live</b><span>iOS "Go2Pro" + Android "Go2 Football" + web. Brand new, frequent updates.</span></div>
+        <div class="fact"><b>Powered by</b><span>LutinX (KYC, identity, blockchain registration of interactions).</span></div>
+      </div>
+      <div class="card lx">
+        <h4>LutinX <span style="font-size:13px;color:var(--faint);font-weight:500">· lutinx.com</span></h4>
+        <div class="role">Enterprise · Digital trust infrastructure</div>
+        <div class="fact"><b>What</b><span>Blockchain + AI to verify identity, certify data, protect IP, create digital evidence.</span></div>
+        <div class="fact"><b>Who</b><span>Institutions, schools/training bodies, creators, enterprises, public admin.</span></div>
+        <div class="fact"><b>Products</b><span>L.iD (KYC), BBadges (credentials), Copyright.Zone (IP), L.Stamp, Art&nbsp;ID, WhiteLabel.</span></div>
+        <div class="fact"><b>Proof</b><span>Est. 2021 · users in 60+ countries · GDPR/ISO/SOC2 · SMAU exhibitor.</span></div>
+        <div class="fact"><b>Model</b><span>SaaS plans + "talk to sales" + a global partner/reseller program.</span></div>
+        <div class="fact"><b>Team</b><span>~22 people, bootstrapped. Founder-CEO Alessandro Civati.</span></div>
+      </div>
+    </div>
+    <div class="callout warn">
+      <div class="h">The two problems we're actually solving</div>
+      <strong>Go2Pro's problem = it's invisible.</strong> Great product, brand new, zero awareness — a classic two-sided cold-start (needs players <em>and</em> scouts). <br>
+      <strong>LutinX's problem = it's blurry.</strong> Strong tech and real proof, but the message is too broad ("we secure everything for everyone"). Nobody buys "infrastructure" — they buy a fix for one painful problem. We narrow it.
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="positioning">
+    <h2><span class="n">2</span>Positioning &amp; messaging</h2>
+    <p class="lede">Before spending a cent on ads, lock the words. These are the ready-to-use one-liners and pillars.</p>
+
+    <h3 class="sub-h">Go2Pro positioning <span class="tag go2">B2C</span></h3>
+    <p>Lead with <strong>safety + credibility</strong>, not "another highlights app." The buyer is the parent; the parent's #1 fear is a stranger contacting their child. We own that fear and flip it into the reason to sign up.</p>
+    <div class="cb">
+      <div class="cb-head"><span class="cb-title">Go2Pro — taglines &amp; positioning (copy/paste)</span><button class="cb-btn" onclick="cp(this)">Copy</button></div>
+<pre>ONE-LINER
+Go2Pro — the safe, verified way for young footballers to get seen by real scouts.
+
+TAGLINES (pick per channel)
+• Get Verified. Get Seen. Get Scouted.
+• Every highlight verified. Every scout real.
+• The scouting app parents actually trust.
+• From the local pitch to the pro pipeline — safely.
+• Real talent. Real scouts. Zero strangers.
+
+CAMPAIGN HASHTAG
+#RoadToPro
+
+MESSAGE PILLARS
+1. SAFE   — parents approve every step; no scout ever talks to a child directly.
+2. REAL   — AI + blockchain verify the video is genuine and it's really your kid.
+3. SEEN   — verified scouts and clubs discover players by skill, not by contacts.
+
+DO SAY: verified, safe, parent-controlled, real scouts, tamper-proof.
+DON'T SAY: guaranteed contract, "get signed", anything a parent could call a false promise.</pre>
+    </div>
+
+    <h3 class="sub-h">LutinX positioning <span class="tag lx">B2B</span></h3>
+    <p>Stop selling "infrastructure." Sell <strong>three concrete outcomes</strong> to three concrete buyers. Same engine, three sharp doors in.</p>
+    <div class="cb">
+      <div class="cb-head"><span class="cb-title">LutinX — positioning &amp; the 3 beachheads (copy/paste)</span><button class="cb-btn" onclick="cp(this)">Copy</button></div>
+<pre>MASTER ONE-LINER
+LutinX — proof you can trust. Verify identities, certify records, and prove content is real.
+
+BEACHHEAD 1 — VERIFIABLE CREDENTIALS  (buyer: schools, training bodies, associations)
+"Issue certificates and badges that can never be faked or lost."
+Product: BBadges + L.Stamp.  Pain: fake diplomas, lost paper certs, slow verification.
+
+BEACHHEAD 2 — CREATOR & IP PROTECTION  (buyer: creators, agencies, IP owners; Africa + global)
+"Prove you made it first — in 60 seconds, on-chain."
+Product: Copyright.Zone + Art ID.  Pain: theft of work, no affordable proof of authorship.
+
+BEACHHEAD 3 — CONTENT AUTHENTICITY / ANTI-DEEPFAKE  (buyer: media, legal, insurers, HR, sports)
+"Prove it's real. Prove it's yours. Prove it hasn't been changed."
+Product: L.iD + L.Stamp + AI media check (the exact tech already live inside Go2Pro).
+Pain: 2026's deepfake/AI-fraud explosion — everyone needs a way to prove "this is genuine."
+
+RULE: one landing page per beachhead. Never send a buyer to the generic homepage.</pre>
+    </div>
+    <div class="callout p">
+      <div class="h">Why beachhead 3 is the sleeper hit</div>
+      In 2026, "is this video/photo/document real?" is a top-of-mind problem for legal, media, insurance, HR and sport. LutinX <em>already</em> runs this AI media-authenticity check inside Go2Pro. That means Go2Pro is a shippable, demonstrable proof point for the highest-urgency B2B pitch. Lead here.
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="go2">
+    <h2><span class="n">3</span>Go2Pro plan <span style="font-size:14px;color:var(--faint);font-weight:600">· B2C growth</span></h2>
+    <p class="lede">Two-sided marketplace = solve the cold-start. Seed the <em>scout</em> side quietly, then pour fuel on the <em>player</em> side loudly.</p>
+
+    <h3 class="sub-h">3.1 · Fix supply first (the quiet move)</h3>
+    <p>A scouting app with no scouts is worthless to parents. Before any consumer spend, hand-recruit the demand side so the value is real on day one.</p>
+    <ul>
+      <li><strong>Direct-recruit 50–100 verified scouts/clubs/academies</strong> in 2–3 launch regions (start where grassroots football is dense: UK, Italy, West Africa — LutinX already has nodes/partners there). It's free for scouts, so the pitch is easy: "a verified, safe pipeline of young talent, no gatekeepers."</li>
+      <li><strong>Sign whole academies as distribution.</strong> One academy = dozens of parents onboarded at once. Offer academies a free "verified academy" badge (LutinX-issued) in exchange for onboarding their players. This is the cheapest user acquisition you will ever get.</li>
+      <li><strong>Publish a live scout count</strong> ("X verified scouts already searching") as social proof the moment it's credible.</li>
+    </ul>
+
+    <h3 class="sub-h">3.2 · Channel stack (priority-ranked, decisive)</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Priority</th><th>Channel</th><th>Why it wins for Go2Pro</th><th>First move</th></tr>
+      <tr><td><span class="rank">1</span><span class="p1">Now</span></td><td><b>Organic short-video</b><br>TikTok · Reels · Shorts</td><td>Youth-football highlights are peak-engagement content and cost £0 to make. This is the growth engine.</td><td>Post daily: verified player highlights + "how to get scouted safely" + parent tips.</td></tr>
+      <tr><td><span class="rank">2</span><span class="p1">Now</span></td><td><b>Academy / grassroots-club partnerships</b></td><td>Batch-onboards parents through a trusted authority. Solves cold-start + gives credibility.</td><td>Sign 10 academies with the free "verified academy" badge offer.</td></tr>
+      <tr><td><span class="rank">3</span><span class="p2">Wk 3+</span></td><td><b>Meta ads to parents</b><br>(FB + IG)</td><td>Precise targeting of parents 30–50 interested in youth football; safety angle converts.</td><td>Run the safety-led creatives in §3.5 to a lookalike of academy sign-ups.</td></tr>
+      <tr><td><span class="rank">4</span><span class="p2">Wk 3+</span></td><td><b>Micro-influencers</b><br>coaches · freestylers · academy accounts</td><td>Trusted voices in the exact niche; cheap; authentic "my players use this" endorsements.</td><td>Gift lifetime licences to 20 grassroots coaches with big local followings.</td></tr>
+      <tr><td><span class="rank">5</span><span class="p3">Ongoing</span></td><td><b>ASO</b> (App Store + Play)</td><td>"football scouting", "get scouted" are high-intent, low-competition app searches.</td><td>Rewrite listings around keywords in §3.6; add screenshots that scream "safe + verified".</td></tr>
+      <tr><td><span class="rank">6</span><span class="p3">Ongoing</span></td><td><b>SEO / content hub</b></td><td>Parents Google "how does my child get scouted" — own that answer.</td><td>Country landing pages + a parents' guide to safe scouting.</td></tr>
+      <tr><td><span class="rank">7</span><span class="p3">Ongoing</span></td><td><b>Referral loop</b></td><td>Football is tribal — teammates recruit teammates. Built-in viral coefficient.</td><td>"Invite a teammate, both get a free month" inside the app.</td></tr>
+    </table></div>
+
+    <h3 class="sub-h">3.3 · Launch campaign — "Get Verified. Get Seen."</h3>
+    <p>A single, ownable hero campaign under <span class="em">#RoadToPro</span>. The creative device: a split-screen — "any app" (a random stranger DMs a kid ⚠️) vs "Go2Pro" (a verified scout, parent-approved ✅). Fear → relief → sign-up.</p>
+    <ul>
+      <li><strong>Hero video (30s):</strong> a kid scores a worldie on a local pitch → uploads → "verified ✅" stamp → a real scout (badge shown) requests contact → notification goes to <em>Mum</em>, not the kid. Tagline card: <em>Get Verified. Get Seen. Get Scouted.</em></li>
+      <li><strong>Weekly "Verified Screamer"</strong> series: repost the best verified goal of the week, always stamped. Free UGC engine that also demonstrates the verification.</li>
+      <li><strong>Parent testimonial cuts</strong> once you have 3–5 real ones. Trust sells this product, not hype.</li>
+    </ul>
+
+    <h3 class="sub-h">3.4 · Organic content engine (steal these hooks)</h3>
+    <div class="cb">
+      <div class="cb-head"><span class="cb-title">Go2Pro — short-video hooks &amp; content angles (copy/paste)</span><button class="cb-btn" onclick="cp(this)">Copy</button></div>
+<pre>HOOKS THAT STOP THE SCROLL
+• "Your kid's highlight reel could reach a real scout tonight. Here's the safe way."
+• "How do scouts ACTUALLY find young players in 2026? (it's not what you think)"
+• "The one thing every football parent should check before posting their kid online."
+• "This 12-year-old got seen by a verified scout without ever talking to a stranger."
+• "Freestyle Friday: best VERIFIED goal of the week 🏆"
+• "Scouts told us the #1 thing they look for. Most kids get it wrong."
+
+REPEATABLE SERIES (post daily/weekly)
+• Verified Screamer of the Week — best real goal, stamped ✅
+• Coach's Corner — a grassroots coach reacts to a submitted clip
+• Parent PSA — 20-sec safety tips (builds trust, shares like crazy)
+• Scout POV — "what makes me click a profile"
+• Before/After — raw clip vs a verified Go2Pro profile
+
+FORMAT RULES
+• 9:16 vertical, 15–35s, hook in first 1.5s, captions always on.
+• Every clip ends with the verified ✅ stamp on screen (that's the brand).
+• CTA: "Get your kid verified — link in bio." Never promise a contract.</pre>
+    </div>
+
+    <h3 class="sub-h">3.5 · Ready-to-run parent ads (Meta)</h3>
+    <div class="cb">
+      <div class="cb-head"><span class="cb-title">Go2Pro — Meta ad copy, safety angle (copy/paste)</span><button class="cb-btn" onclick="cp(this)">Copy</button></div>
+<pre>=== AD SET A — THE SAFETY ANGLE (primary) ===
+PRIMARY TEXT
+Your child is talented enough to be seen — but not on a random app where strangers
+can slide into their DMs. Go2Pro is different. Every scout is verified. Every video is
+checked by AI to prove it's real and it's really your child. And no scout ever contacts
+your kid — every message comes to YOU. Get them seen, safely.
+HEADLINE: The scouting app parents actually trust
+DESCRIPTION: Verified scouts. Parent-approved. Get your young footballer seen.
+CTA: Sign Up
+
+=== AD SET B — THE OPPORTUNITY ANGLE ===
+PRIMARY TEXT
+Real scouts are searching for young players right now — by skill, not by who you know.
+Give your child a verified Go2Pro profile and put their best moments in front of the
+people who can open doors. Safe, parent-controlled, and built on tamper-proof tech.
+HEADLINE: Get your kid seen by real scouts
+DESCRIPTION: Verified profiles. Real scouts. #RoadToPro
+CTA: Learn More
+
+=== AD SET C — THE CREDIBILITY ANGLE ===
+PRIMARY TEXT
+Anyone can post a highlight reel. Go2Pro proves it's genuine. Using the same blockchain
++ AI trust tech used by institutions worldwide, every profile is verified — so scouts
+know exactly what they're looking at, and you know your child is protected.
+HEADLINE: Verified profiles scouts can trust
+DESCRIPTION: The safe, verified way to get scouted.
+CTA: Sign Up</pre>
+    </div>
+
+    <h3 class="sub-h">3.6 · App Store Optimization keywords</h3>
+    <div class="cb">
+      <div class="cb-head"><span class="cb-title">Go2Pro — ASO keyword set (copy/paste)</span><button class="cb-btn" onclick="cp(this)">Copy</button></div>
+<pre>PRIMARY: football scouting, get scouted, youth football, soccer scout, player profile
+SECONDARY: football academy, young footballer, football trials, soccer highlights,
+           scout app, football talent, get signed, football CV, player showcase
+SAFETY/DIFFERENTIATOR: verified scouts, safe for kids, parent controlled, youth soccer
+TITLE IDEA:      Go2Pro: Get Scouted Safely
+SUBTITLE IDEA:   Verified football scouting for young players</pre>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="lutinx">
+    <h2><span class="n">4</span>LutinX plan <span style="font-size:14px;color:var(--faint);font-weight:600">· B2B growth</span></h2>
+    <p class="lede">Different game entirely. This is high-consideration B2B: narrow the message, lead with the founder, prove it with cases, and scale through partners.</p>
+
+    <h3 class="sub-h">4.1 · Narrow the message (the single biggest lever)</h3>
+    <p>LutinX's growth is capped by breadth, not by tech. Kill the "we do everything" homepage as the entry point. Build <strong>three beachhead landing pages</strong> (from §2) and drive every campaign to the page that matches the buyer. Keep the master brand for the story; sell through the doors.</p>
+
+    <h3 class="sub-h">4.2 · Founder-led thought leadership (Civati is the #1 asset)</h3>
+    <p>Bootstrapped B2B with 20+ years of credibility (ex-lecturer, worked with Siemens/GE/Honeywell, SMAU speaker) wins on <strong>trust and authority</strong>, not ad budget. The founder's voice is the cheapest, highest-converting channel we have.</p>
+    <ul>
+      <li><strong>LinkedIn, 4×/week, from Alessandro's profile</strong> (not the company page — people follow people). Topic mix: the deepfake/AI-fraud problem, IP theft stories, "how verifiable credentials actually work", behind-the-scenes of building trust tech. Company page reshares.</li>
+      <li><strong>Own the "digital trust in the AI era" narrative.</strong> Ship a quarterly point-of-view piece (a short report / manifesto) and pitch it to press — the Go2Pro angle ("we built child-safe verified sport on this") is a genuinely fresh media hook.</li>
+      <li><strong>Speaking → pipeline.</strong> Lean into SMAU (incl. SMAU London, Mar 2026) and adjacent EdTech / legal-tech / creator-economy stages. Every talk = a landing page + a follow-up sequence, not just a slide deck.</li>
+    </ul>
+    <div class="cb">
+      <div class="cb-head"><span class="cb-title">LutinX — LinkedIn founder-post angles (copy/paste)</span><button class="cb-btn" onclick="cp(this)">Copy</button></div>
+<pre>HOOKS (Alessandro's voice, B2B)
+• "A deepfake cost a company $25M this year. Here's what 'proof of real' actually looks like."
+• "Your diploma is a PDF anyone can fake. It doesn't have to be."
+• "We protect a child's football video with the same tech a court needs for digital evidence.
+   Here's why that matters."
+• "IP theft in Africa's creative economy is an epidemic. Proof-of-authorship should cost $0. So we made it."
+• "Everyone says 'blockchain.' Almost no one can tell you what problem it solves. Let me be specific."
+
+POST FORMULA
+Hook (1 line) → the real-world pain (2–3 lines) → how proof/verification fixes it (plain English,
+no jargon) → one concrete LutinX example (Go2Pro, BBadges, Copyright.Zone) → soft CTA
+("we're piloting this with X — DM if that's you").
+Cadence: 4×/week. Reply to every comment in the first 60 min. Reshare from company page.</pre>
+    </div>
+
+    <h3 class="sub-h">4.3 · Prove it — cases &amp; the Go2Pro flagship</h3>
+    <p>B2B buyers buy evidence, not adjectives. Turn every existing deployment into a one-page case study and put Go2Pro front and centre.</p>
+    <ul>
+      <li><strong>Go2Pro as hero case study:</strong> "How LutinX secures identity &amp; proves media authenticity for a live consumer platform protecting thousands of children." Nothing beats a shipped, demoable product.</li>
+      <li><strong>Package existing proof</strong> into clean one-pagers: the medical BBadges deployment, Africa IP protection, any education/skills credential rollouts. Each = problem → LutinX solution → outcome.</li>
+      <li><strong>Front-load trust signals</strong> (GDPR / ISO / SOC2 / ICO-registered / 60+ countries) on every beachhead page — for enterprise buyers these are conversion levers, not footnotes.</li>
+    </ul>
+
+    <h3 class="sub-h">4.4 · Scale distribution through the partner program</h3>
+    <p>LutinX already has a <strong>global reseller/partner program</strong> (zero joining fee). That's a force multiplier a 22-person bootstrapped team can't match with direct sales alone. Market <em>the program itself</em> as a product.</p>
+    <ul>
+      <li>Run <strong>recruit-a-partner campaigns</strong> to consultants, IT resellers and agencies in target regions ("earn selling digital-trust solutions — no inventory, work anywhere").</li>
+      <li>Give partners a <strong>ready-made kit</strong>: the three beachhead decks, demo scripts, and co-branded landing pages. Partners fail without assets — supply them.</li>
+      <li>Prioritise partners in <strong>Africa &amp; Italy/EU</strong> where LutinX already has presence and the IP/credential pain is acute.</li>
+    </ul>
+
+    <h3 class="sub-h">4.5 · Targeted outbound / ABM</h3>
+    <p>For the credential + authenticity beachheads, pair content with precise outbound to named accounts — training providers, professional associations, media/insurance/legal teams, creator agencies.</p>
+    <div class="cb">
+      <div class="cb-head"><span class="cb-title">LutinX — outbound opener (anti-deepfake beachhead, copy/paste)</span><button class="cb-btn" onclick="cp(this)">Copy</button></div>
+<pre>SUBJECT: proving your content is real (before it's a problem)
+
+Hi {First name},
+
+Quick one. In your world, "is this document/photo/video genuine?" is about to become a
+weekly question — deepfakes and AI-edited media are now cheap and everywhere.
+
+We give {industry} teams a simple way to prove a file is real, unaltered, and yours —
+with a tamper-proof, court-usable record. It's the same verification tech already running
+live inside a consumer platform we power that protects thousands of kids' videos.
+
+Worth a 15-min look? I'll show you the exact flow on one of your own file types.
+
+— {Sender}, LutinX  ·  {link to authenticity beachhead page}</pre>
+    </div>
+
+    <h3 class="sub-h">4.6 · SEO / content clusters + keyword set</h3>
+    <div class="cb">
+      <div class="cb-head"><span class="cb-title">LutinX — B2B SEO keyword targets (copy/paste)</span><button class="cb-btn" onclick="cp(this)">Copy</button></div>
+<pre>CLUSTER 1 — VERIFIABLE CREDENTIALS
+verifiable digital credentials, blockchain certificate verification, digital badges platform,
+tamper proof certificates, issue verifiable diplomas, credential verification software
+
+CLUSTER 2 — IP / AUTHORSHIP
+proof of authorship, protect intellectual property online, copyright protection blockchain,
+prove you created it first, timestamp a document blockchain, protect creative work
+
+CLUSTER 3 — CONTENT AUTHENTICITY / EVIDENCE
+prove a video is real, detect deepfake proof, content authenticity platform,
+digital evidence blockchain, verify document not altered, media provenance
+
+BOTTOM-FUNNEL (high intent)
+document certification service, blockchain notarization platform, KYC identity verification API,
+white label credential platform, LutinX vs {competitor}
+
+CONTENT TO SHIP (one pillar per cluster + 3 supporting posts each)
+• "How to prove you created something first (without a lawyer)"
+• "Verifiable credentials explained for schools & training providers"
+• "How to tell if a video is real in the deepfake era"</pre>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="flywheel">
+    <h2><span class="n">5</span>The cross-sell flywheel</h2>
+    <p class="lede">The reason to run both together: each one lowers the other's cost of growth.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Go2Pro feeds LutinX</th><th>LutinX feeds Go2Pro</th></tr>
+      <tr>
+        <td>Live, demoable, emotional <b>proof</b> that the trust engine works in the wild — the #1 B2B sales asset.</td>
+        <td>Instant <b>credibility</b>: "verified by the same tech institutions use in 60+ countries."</td>
+      </tr>
+      <tr>
+        <td><b>Consumer PR reach</b> (kids/sport go viral) puts the LutinX name in front of eyes B2B ads never reach.</td>
+        <td><b>Enterprise-grade trust signals</b> (GDPR/ISO/SOC2) reassure parents in a way no consumer app can fake.</td>
+      </tr>
+      <tr>
+        <td>A template for <b>vertical #2, #3…</b> — prove the "LutinX-powered safe marketplace" playbook, then repeat in another niche.</td>
+        <td>Shared <b>infrastructure &amp; R&amp;D cost</b> — the AI media check built for B2B ships free into Go2Pro, and vice-versa.</td>
+      </tr>
+    </table></div>
+    <div class="callout">
+      <div class="h">One shared narrative to repeat everywhere</div>
+      <em>"Trust is the product. Go2Pro is what it looks like when you give it to families. LutinX is how any organisation gets the same thing."</em>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section id="roadmap">
+    <h2><span class="n">6</span>90-day roadmap</h2>
+    <p class="lede">Phased, so nothing waits on everything. Foundation → launch → scale.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Phase</th><th>Go2Pro (B2C)</th><th>LutinX (B2B)</th><th>Shared</th></tr>
+      <tr>
+        <td><b>Days 1–30</b><br><span class="p1">Foundation</span></td>
+        <td>Lock positioning; rewrite ASO; recruit first 50 scouts + 10 academies; set up the 3 social accounts; film 15 clips.</td>
+        <td>Build the 3 beachhead landing pages; write the Go2Pro case study; start Civati posting 4×/week.</td>
+        <td>Brand kit, tracking/analytics, the shared narrative, the flywheel one-pager.</td>
+      </tr>
+      <tr>
+        <td><b>Days 31–60</b><br><span class="p2">Launch</span></td>
+        <td>Launch #RoadToPro; daily organic; switch on Meta parent ads (safety angle); onboard micro-influencer coaches.</td>
+        <td>Launch partner-recruitment campaign + kit; begin ABM outbound (authenticity beachhead); publish 3 pillar posts.</td>
+        <td>First joint PR push ("child-safe sport built on trust tech"); referral loop live in-app.</td>
+      </tr>
+      <tr>
+        <td><b>Days 61–90</b><br><span class="p3">Scale</span></td>
+        <td>Double down on winning creatives; add 2nd &amp; 3rd regions; parent testimonials; expand academy roster.</td>
+        <td>Scale best-performing beachhead; onboard first partners; book SMAU/EdTech speaking; case-study #2.</td>
+        <td>Read the data, cut losers, reallocate budget to what's working; plan vertical #2.</td>
+      </tr>
+    </table></div>
+  </section>
+
+  <!-- 7 -->
+  <section id="budget">
+    <h2><span class="n">7</span>Budget — three tiers</h2>
+    <p class="lede">Monthly recommendations. Deliberately organic-heavy: for both companies the highest-ROI channels (content, founder LinkedIn, partnerships, PR) cost time, not ad spend. Scale paid only once organic proves the message.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Line</th><th>Lean<br>~$3k/mo</th><th>Standard<br>~$8k/mo</th><th>Aggressive<br>~$20k/mo</th></tr>
+      <tr><td><b>Go2Pro</b> — content creation / editor</td><td>$800</td><td>$1,800</td><td>$3,500</td></tr>
+      <tr><td><b>Go2Pro</b> — Meta parent ads</td><td>$600</td><td>$2,000</td><td>$6,000</td></tr>
+      <tr><td><b>Go2Pro</b> — micro-influencer coaches</td><td>gifted licences</td><td>$800</td><td>$2,500</td></tr>
+      <tr><td><b>LutinX</b> — founder content / design support</td><td>$500</td><td>$1,200</td><td>$2,500</td></tr>
+      <tr><td><b>LutinX</b> — landing pages + case studies</td><td>$500 (one-off)</td><td>$1,000</td><td>$2,000</td></tr>
+      <tr><td><b>LutinX</b> — ABM / outbound tooling + LinkedIn ads</td><td>$300</td><td>$1,000</td><td>$3,000</td></tr>
+      <tr><td><b>Shared</b> — PR / SEO content / tools</td><td>$300</td><td>$1,200</td><td>$3,000</td></tr>
+    </table></div>
+    <div class="callout warn">
+      <div class="h">Recommendation</div>
+      Start on <strong>Lean for 30 days</strong> to prove which messages convert organically (they're free to test), then jump to <strong>Standard</strong> and put the extra money only behind the winners. Don't buy paid reach for a message you haven't validated for free first.
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section id="kpis">
+    <h2><span class="n">8</span>KPIs &amp; targets</h2>
+    <p class="lede">What "working" looks like. Track weekly; judge at day 90.</p>
+    <div class="grid2">
+      <div class="card go2">
+        <h4>Go2Pro <span class="tag go2" style="margin-left:6px">B2C</span></h4>
+        <div class="fact"><b>North star</b><span>Verified player profiles created / week</span></div>
+        <div class="fact"><b>Supply</b><span>Verified scouts &amp; academies onboarded</span></div>
+        <div class="fact"><b>Top of funnel</b><span>Organic video views &amp; follower growth</span></div>
+        <div class="fact"><b>Efficiency</b><span>Cost per parent sign-up (CAC) vs licence price</span></div>
+        <div class="fact"><b>Health</b><span>Player→scout contact requests; renewal rate</span></div>
+        <div class="fact"><b>90-day goal</b><span>Self-sustaining organic loop in 2+ regions with paid CAC &lt; licence value</span></div>
+      </div>
+      <div class="card lx">
+        <h4>LutinX <span class="tag lx" style="margin-left:6px">B2B</span></h4>
+        <div class="fact"><b>North star</b><span>Qualified demos booked / month</span></div>
+        <div class="fact"><b>Pipeline</b><span>Beachhead landing-page leads (by vertical)</span></div>
+        <div class="fact"><b>Authority</b><span>Founder LinkedIn reach, followers, inbound DMs</span></div>
+        <div class="fact"><b>Distribution</b><span>New partners onboarded &amp; first partner-sourced deals</span></div>
+        <div class="fact"><b>Proof</b><span>Published case studies (target: 3 by day 90)</span></div>
+        <div class="fact"><b>90-day goal</b><span>One beachhead with repeatable inbound + a live partner pipeline</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section id="next7">
+    <h2><span class="n">9</span>Do this in the next 7 days</h2>
+    <p class="lede">If we only do nine things this week, do these. No prep, no waiting.</p>
+    <ol class="steps">
+      <li><b>Lock the words.</b> Approve the Go2Pro + LutinX positioning blocks in §2. Everything downstream uses them.</li>
+      <li><b>Stand up 3 social accounts</b> for Go2Pro (TikTok, IG, YouTube) and start collecting player highlight clips.</li>
+      <li><b>Recruit the supply side.</b> DM 30 scouts/coaches and 10 academies with the free "verified academy" badge offer.</li>
+      <li><b>Rewrite both app-store listings</b> with the ASO keywords in §3.6 and "safe + verified" screenshots.</li>
+      <li><b>Ship the LutinX anti-deepfake beachhead page</b> first — it's the highest-urgency door and Go2Pro proves it.</li>
+      <li><b>Write the Go2Pro case study</b> for LutinX ("verified media authenticity for a live child-safe platform").</li>
+      <li><b>Start Civati on LinkedIn</b> — first post from the §4.2 hooks, 4×/week cadence booked in a calendar.</li>
+      <li><b>Draft the #RoadToPro hero video</b> (split-screen safety concept) and film the first cut.</li>
+      <li><b>Set up tracking</b> — analytics + UTM'd links per channel so day-90 decisions are data, not vibes.</li>
+    </ol>
+  </section>
+
+  <div class="foot">
+    <p><b>Go2Pro × LutinX — Growth &amp; Marketing Plan.</b> Built 17 Jul 2026. Internal / team-only (noindex). Sources: go2pro.io, lutinx.com, corporate.lutinx.com, gbsi.lutinx.com, Apple App Store &amp; Google Play listings, and public founder/company profiles.</p>
+    <p>All company facts researched and cross-checked at time of writing; budgets and targets are recommendations, not commitments. Keep every claim honest — never promise a scout, a contract, or a legal outcome we can't verify.</p>
+  </div>
+
+</div>
+
+<script>
+  function cp(btn){
+    var pre = btn.closest('.cb').querySelector('pre');
+    var text = pre.innerText;
+    function done(){ var t=btn.textContent; btn.textContent='Copied ✓'; btn.classList.add('done');
+      setTimeout(function(){ btn.textContent=t; btn.classList.remove('done'); },1600); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      try{
+        var ta=document.createElement('textarea'); ta.value=text;
+        ta.style.position='fixed'; ta.style.top='-9999px'; document.body.appendChild(ta);
+        ta.focus(); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
+      }catch(e){ btn.textContent='Copy failed'; }
+    }
+  }
+</script>
